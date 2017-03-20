@@ -17,6 +17,8 @@ Ga naar je workspace open daar een cmd venster. Ga een Maven project maken op ba
 
 Importeer binnen je favoriete IDE (IntelliJ, Eclipse) het project als een Maven project.
 
+    git checkout step-1
+
 ## Stap-2 Dependencies
 Zorg dat je in de Maven pom.xml de juiste dependencies staan. 
 * servlet-api (de Servlet api)
@@ -48,6 +50,9 @@ In de pom.xml moet je ook aangeven met welke versie van Java je werkt. Dat kan j
     	</configuration>
     </plugin>
 Als je de `pom.xml` hebt aangepast moet je misschien binnen je IDE een maven `update project` uitvoeren.
+
+    git checkout step-2
+
 ## Stap-3 WSDL en XSD
 Maak een folder aan in de directory `src/main/webapp/WEB-INF` met de naam `wsdl`. Plaats in deze folder de `wsdl` en `xsd` bestanden. Op basis van deze bestanden, het contract, gaan we een interface en data klassen genereren met `JAXB` en `JAXWS`. De opdracht om dit te doen laten we door Maven uitvoeren. Hiervoor hebben we een Maven plugin nodig, de `jaxws-maven-plugin'. Gebruik onderstaande Maven configuratie als inpiratie.
 
@@ -84,6 +89,8 @@ Standaard wordt deze plugin gekoppeld aan de `generate-source` binnen Maven. Als
    mvn clean install
 
 gegeven wordt de broncode gebouwd en de source gegenereerd. Deze code komt dan terecht in `target/generated`. Zorg dat dit ook een source folder wordt, dan is het package `nl.hu.iac.soap.wsinterface` zichtbaar binnen de applicatie.
+
+    git checkout step-3
 
 ## Stap-4 Implementeren ServiceInterface en Servlets configureren
 Maak nu een source folder aan `src/main/java` in je IDE. De IDE zal dit gelijk herkennen als een source folder (conventie). Daarna maak je hierin een package `nl.hu.iac.soap.impl` aan. In dit package maak je een klasse aan (`PowerServiceImpl`) op basis van bijvoorbeeld `PowerServiceInterface` en implementeer de methode.
@@ -122,7 +129,9 @@ Daarnaast moet je ook aangegeven worden welke SEI (Service Endpoint Implementati
     	<endpoint name="power" implementation="nl.hu.iac.soap.impl.PowerServiceImpl" url-pattern="/soap" />
     </endpoints>
 
-## Stap-6 Deployen
+    git checkout step-4
+
+## Stap-5 Deployen
 Je kan de service binnen je IDE deployen, hiervoor wordt ondersteuning geleverd door de IDE. Als je wilt deployen naar een Tomcat instantie kan je de Maven Tomcat plugin gebruiken 'tomcat7-maven-plugin`. 
 
     <plugin>
