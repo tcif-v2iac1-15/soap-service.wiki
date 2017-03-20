@@ -85,9 +85,13 @@ Standaard wordt deze plugin gekoppeld aan de `generate-source` binnen Maven. Als
 
 gegeven wordt de broncode gebouwd en de source gegenereerd. Deze code komt dan terecht in `target/generated`. Zorg dat dit ook een source folder wordt, dan is het package `nl.hu.iac.soap.wsinterface` zichtbaar binnen de applicatie.
 
-## Stap-4 Implementeren ServiceInterface
+## Stap-4 Implementeren ServiceInterface en Servlets configureren
+Maak nu een source folder aan `src/main/java` in je IDE. De IDE zal dit gelijk herkennen als een source folder (conventie). Daarna maak je hierin een package `nl.hu.iac.soap.impl` aan. In dit package maak je een klasse aan (`PowerServiceImpl`) op basis van bijvoorbeeld `PowerServiceInterface` en implementeer de methode.
 
-## Stap-5 Servlets configureren
+Deze implementatie moet je nog met JAX-WS annotaties annoteren.
+Op class level:
+    @WebService(endpointInterface = "nl.hu.iac.soap.wsinterface.PowerServiceInterface")
+
 In de `web.xml` moet geconfigureerd worden op welke URL geluisterd moet worden om de opdracht door te geven aan de SOAP servlet. Onderstaande code is hiervan een voorbeeld.
 
     <servlet-mapping>
@@ -101,13 +105,13 @@ Verder moet de koppeling met de SOAP servlet (`WSServlet`) gemaakt moet worden.
     	<listener-class>com.sun.xml.ws.transport.http.servlet.WSServletContextListener</listener-class>
     </listener>
     <servlet>
-    	<description>JAX-WS endpoint</description>
-    	<display-name>The JAX-WS servlet</display-name>
     	<servlet-name>jaxws-soap</servlet-name>
+    	<display-name>The JAX-WS servlet</display-name>
+    	<description>JAX-WS endpoint</description>
     	<servlet-class>com.sun.xml.ws.transport.http.servlet.WSServlet</servlet-class>
     </servlet>
 
-Daarnaast moet je ook aangegeven worden welke SEI gebruikt moet worden, dit doe je in `sun-jaxws.xml`. Hieronder is een voorbeeld opgenomen:
+Daarnaast moet je ook aangegeven worden welke SEI (Service Endpoint Implementation) gebruikt moet worden, dit doe je in `sun-jaxws.xml`. Hieronder is een voorbeeld opgenomen:
 
     <?xml version="1.0" encoding="UTF-8"?>
     <endpoints
@@ -115,7 +119,7 @@ Daarnaast moet je ook aangegeven worden welke SEI gebruikt moet worden, dit doe 
     	xsi:schemaLocation="http://java.sun.com/xml/ns/jax-ws/ri/runtime
     	 	http://docs.oracle.com/cd/E17802_01/webservices/webservices/docs/2.0/jaxws/sun-jaxws.xsd"
     	xmlns="http://java.sun.com/xml/ns/jax-ws/ri/runtime" version="2.0">
-    	<endpoint name="ws-producer" implementation="nl.hu.iac.soap.wsproducer.PowerServiceImpl" url-pattern="/soap" />
+    	<endpoint name="power" implementation="nl.hu.iac.soap.impl.PowerServiceImpl" url-pattern="/soap" />
     </endpoints>
 
 ## Stap-6 Deployen
