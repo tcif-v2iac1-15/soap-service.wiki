@@ -91,6 +91,8 @@ Standaard wordt deze plugin gekoppeld aan de `generate-source` binnen Maven. Als
 
 gegeven wordt de broncode gebouwd en de source gegenereerd. Deze code komt dan terecht in `target/generated`. Zorg dat dit ook een source folder wordt, dan is het package `nl.hu.iac.soap.wsinterface` zichtbaar binnen de applicatie.
 
+***
+
     git checkout step-3
 
 ## Stap-4 Implementeren ServiceInterface en Servlets configureren
@@ -129,6 +131,8 @@ Daarnaast moet je ook aangegeven worden welke SEI (Service Endpoint Implementati
     	xmlns="http://java.sun.com/xml/ns/jax-ws/ri/runtime" version="2.0">
     	<endpoint name="power" implementation="nl.hu.iac.soap.impl.PowerServiceImpl" url-pattern="/soap" />
     </endpoints>
+
+***
 
     git checkout step-4
 
