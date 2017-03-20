@@ -18,6 +18,7 @@ Ga naar je workspace open daar een cmd venster. Ga een Maven project maken op ba
 
 Importeer binnen je favoriete IDE (IntelliJ, Eclipse) het project als een Maven project.
 
+***
     git checkout step-1
 
 ## Stap-2 Dependencies
@@ -52,6 +53,7 @@ In de pom.xml moet je ook aangeven met welke versie van Java je werkt. Dat kan j
     </plugin>
 Als je de `pom.xml` hebt aangepast moet je misschien binnen je IDE een maven `update project` uitvoeren.
 
+***
     git checkout step-2
 
 ## Stap-3 WSDL en XSD
@@ -92,7 +94,6 @@ Standaard wordt deze plugin gekoppeld aan de `generate-source` binnen Maven. Als
 gegeven wordt de broncode gebouwd en de source gegenereerd. Deze code komt dan terecht in `target/generated`. Zorg dat dit ook een source folder wordt, dan is het package `nl.hu.iac.soap.wsinterface` zichtbaar binnen de applicatie.
 
 ***
-
     git checkout step-3
 
 ## Stap-4 Implementeren ServiceInterface en Servlets configureren
@@ -133,7 +134,6 @@ Daarnaast moet je ook aangegeven worden welke SEI (Service Endpoint Implementati
     </endpoints>
 
 ***
-
     git checkout step-4
 
 ## Stap-5 Deployen
@@ -166,4 +166,7 @@ Met het Maven commando kan je een war file deployen op een tomcat server.
 Of als de war er al staat.
 
     mvn tomcat7:redeploy
+
+***
+    git checkout step-5
 
