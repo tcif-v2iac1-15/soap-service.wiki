@@ -119,4 +119,33 @@ Daarnaast moet je ook aangegeven worden welke SEI gebruikt moet worden, dit doe 
     </endpoints>
 
 ## Stap-6 Deployen
+Je kan de service binnen je IDE deployen, hiervoor wordt ondersteuning geleverd door de IDE. Als je wilt deployen naar een Tomcat instantie kan je de Maven Tomcat plugin gebruiken 'tomcat7-maven-plugin`. 
+
+    <plugin>
+    	<groupId>org.apache.tomcat.maven</groupId>
+    	<artifactId>tomcat7-maven-plugin</artifactId>
+    	<version>2.2</version>
+    	<configuration>
+    		<server>tomcatappserver</server>
+    		<url>http://localhost:8080/manager/text</url>
+    		<username>tomcat</username>
+    		<password>tomcat</password>
+    	</configuration>
+    </plugin>
+
+Let op dat de username en password geaccepteerd wordt door Tomcat. Het bestand `tomcat-users.xml` bevat de gebruikers-authenticaties en -autorisaties (`{tomcat_home}/conf`). Het volgende stukje xml kan je toe voegen om de tomcat user toegang te verlenen.
+
+    <role rolename="manager-gui"/>
+    <role rolename="manager-status"/>
+    <role rolename="manager-jmx"/>
+    <role rolename="manager-script"/>
+    <user username="tomcat" password="tomcat" roles="manager-script,manager-gui,manager- jmx"/>
+
+Met het Maven commando kan je een war file deployen op een tomcat server.
+
+    mvn tocmat7:deploy
+
+Of als de war er al staat.
+
+    mvn tomcat7:redeploy
 
