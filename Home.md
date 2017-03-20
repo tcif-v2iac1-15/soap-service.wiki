@@ -1,0 +1,122 @@
+# Opzetten van een SOAP-service
+Deze tutorial maakt inzichtelijk hoe je een SOAP webservice kan opzetten. Er wordt contract first gewerkt.
+
+## Technologiën:
+* Maven 3
+* JAXWS
+* JAXB
+
+## Vooraf installeren:
+* Maven 3 command line
+* JDK Java 8
+
+## Stap-1 Opzetten Maven web project vanaf scratch.
+Ga naar je workspace open daar een cmd venster. Ga een Maven project maken op basis van een zg. archetype. Het commando `mvn archetype:generate` maakt een nieuw Maven project aan in je workspace. Vul ook de relevante parameters in `groupId`, `artifactId` en `archetypeArtifactId`.
+
+    mvn archetype:generate -DgroupId=nl.hu.iac.soap -DartifactId=soap_berend -DarchetypeArtifactId=maven-archetype-webapp -DinteractiveMode=false
+
+Importeer binnen je favoriete IDE (IntelliJ, Eclipse) het project als een Maven project.
+
+## Stap-2 Dependencies
+Zorg dat je in de Maven pom.xml de juiste dependencies staan. 
+* servlet-api (de Servlet api)
+* jaxws-rt (de SOAP Webservice runtime implementatie)
+
+Configuratie deel in de pom.xml:
+
+    <dependency>
+    	<groupId>javax.servlet</groupId>
+    	<artifactId>servlet-api</artifactId>
+    	<version>2.5</version>
+    	<scope>provided</scope>
+    </dependency>
+    <dependency>
+    	<groupId>com.sun.xml.ws</groupId>
+    	<artifactId>jaxws-rt</artifactId>
+    	<version>2.2.8</version>
+    </dependency>
+
+In de pom.xml moet je ook aangeven met welke versie van Java je werkt. Dat kan je doen via een Maven plugin. Dit xml element plaats je binnen `<build><plugins>`.
+
+    <plugin>
+    	<groupId>org.apache.maven.plugins</groupId>
+    	<artifactId>maven-compiler-plugin</artifactId>
+    	<version>3.5.1</version>
+    	<configuration>
+    		<source>1.8</source>
+     		<target>1.8</target>
+    	</configuration>
+    </plugin>
+Als je de `pom.xml` hebt aangepast moet je misschien binnen je IDE een maven `update project` uitvoeren.
+## Stap-3 WSDL en XSD
+Maak een folder aan in de directory `src/main/webapp/WEB-INF` met de naam `wsdl`. Plaats in deze folder de `wsdl` en `xsd` bestanden. Op basis van deze bestanden, het contract, gaan we een interface en data klassen genereren met `JAXB` en `JAXWS`. De opdracht om dit te doen laten we door Maven uitvoeren. Hiervoor hebben we een Maven plugin nodig, de `jaxws-maven-plugin'. Gebruik onderstaande Maven configuratie als inpiratie.
+
+    <plugin>
+    	<groupId>org.jvnet.jax-ws-commons</groupId>
+    	<artifactId>jaxws-maven-plugin</artifactId>
+    	<version>2.1</version>
+    	<executions>
+    		<execution>
+    			<id>wsimport-from-jdk</id>
+    			<goals>
+    				<goal>wsimport</goal>
+    			</goals>
+    			<configuration>
+    				<!--wsdls file directory -->
+    				<wsdlDirectory>src/main/webapp/WEB-INF/wsdl/</wsdlDirectory>
+    				<!-- which wsdl file -->
+    				<wsdlFiles>
+    					<wsdlFile>powerservice.wsdl</wsdlFile>
+    				</wsdlFiles>
+    				<!-- Keep generated files -->
+    				<keep>true</keep>
+    				<!-- Package name -->
+    				<packageName>nl.hu.iac.soap.wsinterface</packageName>
+    				<!-- generated source files destination -->
+    				<sourceDestDir>target/generated</sourceDestDir>
+    			</configuration>
+    		</execution>
+    	</executions>
+    </plugin>
+
+Standaard wordt deze plugin gekoppeld aan de `generate-source` binnen Maven. Als de opdracht
+
+   mvn clean install
+
+gegeven wordt de broncode gebouwd en de source gegenereerd. Deze code komt dan terecht in `target/generated`. Zorg dat dit ook een source folder wordt, dan is het package `nl.hu.iac.soap.wsinterface` zichtbaar binnen de applicatie.
+
+## Stap-4 Implementeren ServiceInterface
+
+## Stap-5 Servlets configureren
+In de `web.xml` moet geconfigureerd worden op welke URL geluisterd moet worden om de opdracht door te geven aan de SOAP servlet. Onderstaande code is hiervan een voorbeeld.
+
+    <servlet-mapping>
+    	<servlet-name>jaxws-servlet</servlet-name>
+    	<url-pattern>/soap</url-pattern>
+    </servlet-mapping>
+
+Verder moet de koppeling met de SOAP servlet (`WSServlet`) gemaakt moet worden.
+
+    <listener>
+    	<listener-class>com.sun.xml.ws.transport.http.servlet.WSServletContextListener</listener-class>
+    </listener>
+    <servlet>
+    	<description>JAX-WS endpoint</description>
+    	<display-name>The JAX-WS servlet</display-name>
+    	<servlet-name>jaxws-soap</servlet-name>
+    	<servlet-class>com.sun.xml.ws.transport.http.servlet.WSServlet</servlet-class>
+    </servlet>
+
+Daarnaast moet je ook aangegeven worden welke SEI gebruikt moet worden, dit doe je in `sun-jaxws.xml`. Hieronder is een voorbeeld opgenomen:
+
+    <?xml version="1.0" encoding="UTF-8"?>
+    <endpoints
+        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" 
+    	xsi:schemaLocation="http://java.sun.com/xml/ns/jax-ws/ri/runtime
+    	 	http://docs.oracle.com/cd/E17802_01/webservices/webservices/docs/2.0/jaxws/sun-jaxws.xsd"
+    	xmlns="http://java.sun.com/xml/ns/jax-ws/ri/runtime" version="2.0">
+    	<endpoint name="ws-producer" implementation="nl.hu.iac.soap.wsproducer.PowerServiceImpl" url-pattern="/soap" />
+    </endpoints>
+
+## Stap-6 Deployen
+
