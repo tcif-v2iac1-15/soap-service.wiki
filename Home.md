@@ -60,11 +60,7 @@ In de pom.xml moet je ook aangeven met welke versie van Java je werkt. Dat kan j
 Als je de `pom.xml` hebt aangepast moet je misschien binnen je IDE een maven `update project` uitvoeren.
 
 ***
-Maak git clone:
 
-    git clone --branch step-1 https://github.com/tcif-v2iac1-15/soap-service.git
-
-Binnen project directory:
     git checkout step-2
 
 ## Stap-3 WSDL en XSD
