@@ -23,7 +23,7 @@ clone:
 
     git clone --branch step-1 https://github.com/tcif-v2iac1-15/soap-service.git
 
-checkout in directory
+checkout in directory:
 
     git checkout step-1
 
