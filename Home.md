@@ -19,6 +19,12 @@ Ga naar je workspace open daar een cmd venster. Ga een Maven project maken op ba
 Importeer binnen je favoriete IDE (IntelliJ, Eclipse) het project als een Maven project.
 
 ***
+clone:
+
+    git clone --branch step-1 https://github.com/tcif-v2iac1-15/soap-service.git
+
+checkout in directory
+
     git checkout step-1
 
 ## Stap-2 Dependencies
