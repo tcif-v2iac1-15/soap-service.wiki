@@ -168,7 +168,7 @@ Let op dat de username en password geaccepteerd wordt door Tomcat. Het bestand `
 
 Met het Maven commando kan je een war file deployen op een tomcat server.
 
-    mvn tocmat7:deploy
+    mvn tomcat7:deploy
 
 Of als de war er al staat.
 
