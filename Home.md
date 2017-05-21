@@ -177,7 +177,7 @@ Of als de war er al staat.
 ***
     git checkout step-5
 
-## Stap-6 Benaderen de WSDL en end-point
+## Stap-6 Benaderen WSDL en end-point
 
 Tomcat draait en de home page van de applicatie server is te benaderen op:
 
@@ -195,8 +195,8 @@ Via Tomcat wordt de pagina geserveerd op:
 
     http://localhost:8080/soap-service/
 
-Het deel `soap-service` in bovenstaande URL is de naam van je project. Je kan nu ook de WSDL opvragen
+Het deel `soap-service` in bovenstaande URL is de naam van je project. Je kan nu het end-point opvragen
 
-    http://localhost:8080/soap-service/soap/WSDL?
+    http://localhost:8080/soap-service/soap
 
-Het deel `soap` in bovenstaande URL is de naam van je 'servlet-mapping' in de 'web.xml'. 
+Het deel `soap` in bovenstaande URL is de naam van je 'servlet-mapping' in de 'web.xml'. Bovenstaand end-point kan je in SoapUI gebruiken om te testen.
