@@ -199,4 +199,4 @@ Het deel `soap-service` in bovenstaande URL is de naam van je project. Je kan nu
 
     http://localhost:8080/soap-service/soap/WSDL?
 
-Het deel `soap` in bovenstaande URL is de naam van je servlet. 
+Het deel `soap` in bovenstaande URL is de naam van je 'servlet-mapping' in de 'web.xml'. 
