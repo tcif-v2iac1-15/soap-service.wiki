@@ -193,5 +193,10 @@ Jouw zo juist gedeployde applicatie moet in de lijst staan. Je kan deze aanklikk
 
 Via Tomcat wordt de pagina geserveerd op:
 
-    http://localhost:8080/ws-producer/
+    http://localhost:8080/soap-service/
 
+Het deel `soap-service` in bovenstaande URL is de naam van je project. Je kan nu ook de WSDL opvragen
+
+    http://localhost:8080/soap-service/soap/WSDL?
+
+Het deel `soap` in bovenstaande URL is de naam van je servlet. 
