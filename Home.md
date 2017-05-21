@@ -177,3 +177,14 @@ Of als de war er al staat.
 ***
     git checkout step-5
 
+## Stap-6 Benaderen de WSDL en end-point
+
+Tomcat draait en de home page van de applicatie server is te benaderen op:
+    http://localhost:8080/
+Alle applicaties die op Tomcat draaien kan je zie op de pagina, jer moet dat inloggen met boven beschreven username (tomcat) en password (tomcat):
+    http://localhost:8080/manager/html
+Jouw zo juist gedeployde applicatie moet in de lijst staan. Je kan deze aanklikken, je komt dat op de index.html pagina in de directory:
+    /powerservice/ws-producer/src/main/webapp
+Via Tomcat wordt de pagina geserveerd op:
+    http://localhost:8080/ws-producer/
+
