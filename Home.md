@@ -66,6 +66,7 @@ Als bovenstaande niet lukt checkout:
 
 ## Stap-3 WSDL en XSD
 Maak een folder aan in de directory `src/main/webapp/WEB-INF` met de naam `wsdl`. Plaats in deze folder de `wsdl` en `xsd` bestanden. 
+powerservice.wsdl
 
     <?xml version="1.0" encoding="UTF-8"?>
     <wsdl:definitions 
@@ -126,6 +127,27 @@ Maak een folder aan in de directory `src/main/webapp/WEB-INF` met de naam `wsdl`
     		</wsdl:port>
     	</wsdl:service>
     </wsdl:definitions>
+
+request.xsd
+
+    <?xml version="1.0" encoding="UTF-8"?>
+    <xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns="http://nl.hu.iac/powerservice/request"
+    	xmlns:pow="http://nl.hu.iac/powerservice/powerTypes"
+    	elementFormDefault="qualified" targetNamespace="http://nl.hu.iac/powerservice/request">
+    
+    	<!-- root element -->
+    	<xs:element name="powerRequest">
+    		<xs:complexType>
+    			<xs:sequence>
+    				<xs:element name="x" type="xs:positiveInteger" />
+    				<xs:element name="power" type="xs:positiveInteger" />
+    			</xs:sequence>
+    		</xs:complexType>
+    
+    	</xs:element>
+    </xs:schema>
+
+response.xsd
 
 Op basis van deze bestanden, het contract, gaan we een interface en data klassen genereren met `JAXB` en `JAXWS`. De opdracht om dit te doen laten we door Maven uitvoeren. Hiervoor hebben we een Maven plugin nodig, de `jaxws-maven-plugin'. Gebruik onderstaande Maven configuratie als inpiratie.
 
