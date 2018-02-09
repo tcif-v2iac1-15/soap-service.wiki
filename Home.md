@@ -149,6 +149,41 @@ request.xsd
 
 response.xsd
 
+    <?xml version="1.0" encoding="UTF-8"?>
+    <schema xmlns="http://www.w3.org/2001/XMLSchema" 
+    	xmlns:tns="http://nl.hu.iac/powerservice/response" 
+    	elementFormDefault="qualified" 
+    	targetNamespace="http://nl.hu.iac/powerservice/response">
+    	<element name="powerResponse">
+    		<complexType>
+    			<sequence>
+    				<element name="result" type="positiveInteger"/>
+    			</sequence>
+    		</complexType>
+    	</element>
+    </schema>
+
+fault.xsd
+
+    <?xml version="1.0" encoding="UTF-8"?>
+    <schema xmlns="http://www.w3.org/2001/XMLSchema" 
+    	xmlns:tns="http://nl.hu.iac/powerservice/fault" 
+    	elementFormDefault="qualified" 
+    	targetNamespace="http://nl.hu.iac/powerservice/fault">
+    	<element name="powerFault">
+    		<complexType>
+    			<annotation>
+    					<documentation>message is niet voor de gebruiker, kan ook null zijn</documentation>
+    				</annotation>
+    			<sequence>
+    				<element name="errorCode" nillable="false" type="short"/>
+    
+    				<element maxOccurs="1" minOccurs="0" name="message" type="string"/>
+    			</sequence>
+    		</complexType>
+    	</element> 
+    </schema>
+
 Op basis van deze bestanden, het contract, gaan we een interface en data klassen genereren met `JAXB` en `JAXWS`. De opdracht om dit te doen laten we door Maven uitvoeren. Hiervoor hebben we een Maven plugin nodig, de `jaxws-maven-plugin'. Gebruik onderstaande Maven configuratie als inpiratie.
 
     <plugin>
