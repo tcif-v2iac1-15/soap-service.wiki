@@ -65,7 +65,8 @@ Als bovenstaande niet lukt checkout:
     git checkout step-2
 
 ## Stap-3 WSDL en XSD
-Maak een folder aan in de directory `src/main/webapp/WEB-INF` met de naam `wsdl`. Plaats in deze folder de `wsdl` en `xsd` bestanden. 
+Maak een folder aan in de directory `src/main/webapp/WEB-INF` met de naam `wsdl`. Plaats in deze folder de `wsdl` en `xsd` bestanden.
+
 powerservice.wsdl
 
     <?xml version="1.0" encoding="UTF-8"?>
