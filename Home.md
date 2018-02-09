@@ -252,7 +252,7 @@ Verder moet de koppeling met de SOAP servlet (`WSServlet`) gemaakt moet worden.
     	<servlet-class>com.sun.xml.ws.transport.http.servlet.WSServlet</servlet-class>
     </servlet>
 
-Daarnaast moet je ook aangegeven worden welke SEI (Service Endpoint Implementation) gebruikt moet worden, dit doe je in `sun-jaxws.xml`. Hieronder is een voorbeeld opgenomen:
+Daarnaast moet je ook aangegeven worden welke SEI (Service Endpoint Implementation) gebruikt moet worden, dit doe je in `sun-jaxws.xml`. Deze xml plaats je naast je web.xml in de WEB-INF map. Hieronder is een voorbeeld opgenomen:
 
     <?xml version="1.0" encoding="UTF-8"?>
     <endpoints
