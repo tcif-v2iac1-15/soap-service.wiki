@@ -246,7 +246,7 @@ Verder moet de koppeling met de SOAP servlet (`WSServlet`) gemaakt moet worden.
     	<listener-class>com.sun.xml.ws.transport.http.servlet.WSServletContextListener</listener-class>
     </listener>
     <servlet>
-    	<servlet-name>jaxws-soap</servlet-name>
+    	<servlet-name>jaxws-servlet</servlet-name>
     	<display-name>The JAX-WS servlet</display-name>
     	<description>JAX-WS endpoint</description>
     	<servlet-class>com.sun.xml.ws.transport.http.servlet.WSServlet</servlet-class>
